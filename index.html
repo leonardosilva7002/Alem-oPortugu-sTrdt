@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Português Lernen! 🇵🇹</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Caveat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --board-green: #2a5c2a;
+  --board-dark: #1e4020;
+  --chalk-white: #f0ece0;
+  --chalk-yellow: #f5d76e;
+  --chalk-blue: #7ec8e3;
+  --chalk-red: #e87070;
+  --paper-bg: #faf6ed;
+  --paper-line: #d4cbb8;
+  --pencil-red: #c0392b;
+  --ink-blue: #1a5276;
+  --wood-brown: #8b5e3c;
+  --text-dark: #2c1810;
+  --star-gold: #f1c40f;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Nunito', sans-serif;
+  background-color: #d4c9a8;
+  background-image:
+    repeating-linear-gradient(0deg,transparent,transparent 39px,#bfb48f 39px,#bfb48f 40px),
+    repeating-linear-gradient(90deg,transparent,transparent 39px,#bfb48f 39px,#bfb48f 40px);
+  min-height: 100vh;
+}
+.wood-top {
+  background: linear-gradient(180deg,#a0703a 0%,var(--wood-brown) 40%,#6b4423 100%);
+  height: 28px; border-bottom: 4px solid #4a2c10;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+.chalk-tray {
+  background: linear-gradient(180deg,#5a3820 0%,var(--wood-brown) 60%,#7a4e2d 100%);
+  padding: 8px 20px 10px; display: flex; align-items: center; gap: 14px;
+  border-bottom: 3px solid #3d2110; box-shadow: 0 6px 16px rgba(0,0,0,0.3); flex-wrap: wrap;
+}
+.chalk-stick { height: 14px; border-radius: 3px; box-shadow: inset 0 -2px 4px rgba(0,0,0,0.2),0 2px 4px rgba(0,0,0,0.3); }
+.chalk-white-s { width: 55px; background: linear-gradient(90deg,#e8e4d8,#f5f2ea,#e8e4d8); }
+.chalk-yellow-s { width: 42px; background: linear-gradient(90deg,#d4a82a,#f0c840,#d4a82a); }
+.chalk-blue-s { width: 48px; background: linear-gradient(90deg,#5a9fb5,#7ec8e3,#5a9fb5); }
+.chalk-red-s { width: 38px; background: linear-gradient(90deg,#b85050,#e87070,#b85050); }
+.lang-switch { margin-left: auto; display: flex; align-items: center; gap: 6px; background: rgba(0,0,0,0.25); border-radius: 20px; padding: 4px 10px 4px 4px; }
+.lang-btn { background: none; border: 2px solid transparent; border-radius: 14px; padding: 4px 10px; font-family: 'Nunito',sans-serif; font-weight: 800; font-size: 0.78rem; cursor: pointer; transition: all 0.2s; }
+.lang-btn.active { background: var(--chalk-white); color: var(--board-dark); border-color: var(--chalk-white); box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+.lang-btn:not(.active) { color: rgba(240,236,224,0.7); border-color: rgba(240,236,224,0.3); }
+.lang-btn:not(.active):hover { color: var(--chalk-white); border-color: rgba(240,236,224,0.6); }
+.blackboard { overflow-x:hidden;
+  background: radial-gradient(ellipse at 30% 20%,rgba(60,90,60,0.4) 0%,transparent 50%),radial-gradient(ellipse at 70% 80%,rgba(40,70,40,0.3) 0%,transparent 50%),linear-gradient(135deg,#2e6030 0%,var(--board-green) 50%,#245025 100%);
+  margin: 0 18px; padding: 28px 36px 36px;
+  border-left: 12px solid var(--wood-brown); border-right: 12px solid var(--wood-brown);
+  box-shadow: inset 0 0 80px rgba(0,0,0,0.15),4px 0 12px rgba(0,0,0,0.2);
+  min-height: 220px; position: relative; overflow: hidden;
+}
+.blackboard::before { content:''; position:absolute; inset:0; background:repeating-linear-gradient(transparent,transparent 31px,rgba(255,255,255,0.025) 31px,rgba(255,255,255,0.025) 32px); pointer-events:none; }
+.board-title { font-family:'Caveat',cursive; font-size:3rem; font-weight:700; color:var(--chalk-white); text-align:center; margin-bottom:4px; text-shadow:2px 2px 0 rgba(0,0,0,0.2); opacity:0.95; filter:blur(0.3px); }
+.board-subtitle { font-family:'Caveat',cursive; font-size:1.4rem; color:var(--chalk-yellow); text-align:center; margin-bottom:22px; opacity:0.9; }
+.board-stars { position:absolute; top:16px; right:24px; display:flex; gap:4px; }
+.board-nav { display:flex; gap:10px; justify-content:center; flex-wrap:wrap; }
+.board-nav-btn { font-family:'Caveat',cursive; font-size:1.15rem; font-weight:600; color:var(--board-green); background:var(--chalk-white); border:none; border-radius:8px; padding:8px 18px; cursor:pointer; transition:all 0.2s; box-shadow:2px 3px 0 rgba(0,0,0,0.3); opacity:0.92; }
+.board-nav-btn:hover,.board-nav-btn.active { background:var(--chalk-yellow); transform:translateY(-2px); box-shadow:2px 5px 0 rgba(0,0,0,0.3); opacity:1; }
+.content-area { background:#e8e2d4; margin:0 18px; padding:24px 22px 36px; border-left:12px solid var(--wood-brown); border-right:12px solid var(--wood-brown); border-bottom:12px solid var(--wood-brown); border-radius:0 0 6px 6px; box-shadow:0 8px 20px rgba(0,0,0,0.3); overflow-x:hidden; }
+.section { display:none; }
+.section.active { display:block; }
+.section-header { font-family:'Caveat',cursive; font-size:1.9rem; font-weight:700; color:var(--board-dark); border-bottom:3px dashed var(--paper-line); padding-bottom:8px; margin-bottom:20px; }
+.section-header span { color:var(--pencil-red); }
+
+/* DICTIONARY */
+.dict-search-row { display:flex; gap:10px; margin-bottom:16px; flex-wrap:wrap; }
+.dict-search { flex:1; min-width:200px; font-family:'Nunito',sans-serif; font-size:1rem; font-weight:700; padding:10px 16px; border:3px solid var(--paper-line); border-radius:8px; background:var(--paper-bg); color:var(--text-dark); outline:none; transition:border-color 0.2s; }
+.dict-search:focus { border-color:var(--board-green); }
+.category-pills { display:flex; gap:7px; margin-bottom:16px; flex-wrap:wrap; }
+.pill { font-family:'Nunito',sans-serif; font-weight:700; font-size:0.8rem; padding:5px 13px; border-radius:20px; border:2px solid; cursor:pointer; transition:all 0.15s; background:white; }
+.pill.all{border-color:var(--board-green);color:var(--board-green);} .pill.all.active,.pill.all:hover{background:var(--board-green);color:white;}
+.pill.food{border-color:#e67e22;color:#e67e22;} .pill.food.active,.pill.food:hover{background:#e67e22;color:white;}
+.pill.colors{border-color:var(--pencil-red);color:var(--pencil-red);} .pill.colors.active,.pill.colors:hover{background:var(--pencil-red);color:white;}
+.pill.animals{border-color:#8e44ad;color:#8e44ad;} .pill.animals.active,.pill.animals:hover{background:#8e44ad;color:white;}
+.pill.school{border-color:var(--ink-blue);color:var(--ink-blue);} .pill.school.active,.pill.school:hover{background:var(--ink-blue);color:white;}
+.pill.numbers{border-color:#27ae60;color:#27ae60;} .pill.numbers.active,.pill.numbers:hover{background:#27ae60;color:white;}
+.pill.family{border-color:#c0392b;color:#c0392b;} .pill.family.active,.pill.family:hover{background:#c0392b;color:white;}
+.pill.friends{border-color:#f39c12;color:#f39c12;} .pill.friends.active,.pill.friends:hover{background:#f39c12;color:white;}
+.pill.time{border-color:#16a085;color:#16a085;} .pill.time.active,.pill.time:hover{background:#16a085;color:white;}
+.pill.places{border-color:#2980b9;color:#2980b9;} .pill.places.active,.pill.places:hover{background:#2980b9;color:white;}
+.dict-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:11px; }
+.word-card { background:var(--paper-bg); border-radius:8px; padding:12px 14px; border:2px solid var(--paper-line); border-left:6px solid var(--board-green); position:relative; transition:transform 0.15s,box-shadow 0.15s; cursor:pointer; }
+.word-card:hover { transform:translateY(-2px); box-shadow:0 4px 12px rgba(0,0,0,0.12); }
+.word-card.food{border-left-color:#e67e22;} .word-card.colors{border-left-color:var(--pencil-red);} .word-card.animals{border-left-color:#8e44ad;} .word-card.school{border-left-color:var(--ink-blue);} .word-card.numbers{border-left-color:#27ae60;} .word-card.family{border-left-color:#c0392b;} .word-card.friends{border-left-color:#f39c12;} .word-card.time{border-left-color:#16a085;} .word-card.places{border-left-color:#2980b9;}
+.word-card .emoji { font-size:1.7rem; margin-bottom:5px; display:block; }
+.word-card .pt-word { font-family:'Caveat',cursive; font-size:1.35rem; font-weight:700; color:var(--board-dark); }
+.word-card .de-word { font-size:0.85rem; color:#666; font-weight:600; margin-top:2px; }
+.word-card .phonetic { font-size:0.75rem; color:#999; margin-top:3px; font-style:italic; }
+.word-card .speak-btn { position:absolute; top:8px; right:8px; background:none; border:none; cursor:pointer; font-size:1rem; opacity:0.45; transition:opacity 0.15s,transform 0.15s; }
+.word-card .speak-btn:hover { opacity:1; transform:scale(1.2); }
+.dict-empty { text-align:center; padding:40px 20px; font-family:'Caveat',cursive; font-size:1.4rem; color:#999; display:none; }
+
+/* EXERCISES */
+.exercise-card { background:var(--paper-bg); border-radius:10px; padding:22px 24px; margin-bottom:16px; border:2px solid var(--paper-line); position:relative; background-image:repeating-linear-gradient(transparent,transparent 31px,#ddd4c0 31px,#ddd4c0 32px); background-size:100% 32px; background-position:0 20px; }
+.ex-number { position:absolute; top:-12px; left:18px; background:var(--pencil-red); color:white; font-family:'Caveat',cursive; font-size:1rem; font-weight:700; padding:2px 12px; border-radius:12px; }
+.pt-sentence { font-family:'Caveat',cursive; font-size:1.45rem; color:var(--board-dark); margin-bottom:8px; line-height:1.5; }
+.hint-tag { font-size:0.8rem; color:#888; font-weight:600; margin-bottom:6px; }
+.answer-input { width:100%; font-family:'Nunito',sans-serif; font-size:0.97rem; font-weight:600; padding:9px 13px; border:2px solid var(--paper-line); border-radius:6px; background:rgba(255,255,255,0.8); color:var(--text-dark); outline:none; margin-top:4px; resize:none; transition:border-color 0.2s; }
+.answer-input:focus { border-color:var(--ink-blue); }
+.answer-input.correct { border-color:#27ae60; background:#eafaf1; }
+.answer-input.wrong { border-color:var(--pencil-red); background:#fdf2f2; }
+.ex-btns { display:flex; gap:8px; margin-top:8px; flex-wrap:wrap; }
+.check-btn { font-family:'Nunito',sans-serif; font-weight:800; font-size:0.88rem; padding:7px 18px; background:var(--ink-blue); color:white; border:none; border-radius:6px; cursor:pointer; transition:all 0.15s; box-shadow:0 3px 0 #0e3a5c; }
+.check-btn:hover { background:#1f6391; transform:translateY(-1px); }
+.check-btn:active { transform:translateY(1px); box-shadow:0 1px 0 #0e3a5c; }
+.reveal-btn { font-family:'Nunito',sans-serif; font-weight:700; font-size:0.88rem; padding:7px 14px; background:#f0f0f0; color:#666; border:2px solid #ddd; border-radius:6px; cursor:pointer; transition:all 0.15s; }
+.reveal-btn:hover { background:#e0e0e0; }
+.speak-ex-btn { font-family:'Nunito',sans-serif; font-weight:700; font-size:0.88rem; padding:7px 14px; background:#e8f5e9; color:var(--board-green); border:2px solid #c8e6c9; border-radius:6px; cursor:pointer; transition:all 0.15s; }
+.speak-ex-btn:hover { background:#c8e6c9; }
+.feedback-msg { margin-top:7px; font-weight:700; font-size:0.88rem; display:none; }
+.feedback-msg.show { display:block; }
+.feedback-msg.ok { color:#27ae60; }
+.feedback-msg.nope { color:var(--pencil-red); }
+
+/* GAMES */
+.games-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:14px; margin-bottom:24px; }
+.game-card { background:var(--paper-bg); border-radius:12px; padding:20px 16px; border:3px solid var(--paper-line); text-align:center; cursor:pointer; transition:all 0.2s; }
+.game-card:hover { transform:translateY(-4px); box-shadow:0 8px 20px rgba(0,0,0,0.13); border-color:var(--board-green); }
+.game-card .game-icon { font-size:3rem; margin-bottom:10px; }
+.game-card .game-name { font-family:'Caveat',cursive; font-size:1.4rem; font-weight:700; color:var(--board-dark); margin-bottom:6px; }
+.game-card .game-desc { font-size:0.82rem; color:#777; line-height:1.5; }
+.game-panel { display:none; background:var(--paper-bg); border-radius:12px; padding:20px 16px; border:2px solid var(--paper-line); box-sizing:border-box; }
+.game-panel.active { display:block; }
+.game-back-btn { font-family:'Nunito',sans-serif; font-weight:700; font-size:0.85rem; padding:6px 14px; background:#f0f0f0; color:#555; border:2px solid #ddd; border-radius:6px; cursor:pointer; margin-bottom:16px; }
+.game-back-btn:hover { background:#e0e0e0; }
+.game-title { font-family:'Caveat',cursive; font-size:1.8rem; font-weight:700; color:var(--board-dark); margin-bottom:16px; }
+
+/* MEMORY GAME */
+.memory-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; width:100%; max-width:480px; margin:0 auto; box-sizing:border-box; }
+.mem-card { aspect-ratio:1; background:var(--board-green); border-radius:10px; cursor:pointer; display:flex; align-items:center; justify-content:center; font-size:clamp(0.8rem,2.5vw,1.3rem); font-weight:700; color:white; font-family:'Caveat',cursive; transition:all 0.3s; box-shadow:0 3px 8px rgba(0,0,0,0.2); user-select:none; text-align:center; padding:4px; line-height:1.2; min-width:0; overflow:hidden; word-break:break-word; }
+.mem-card.flipped { background:var(--chalk-yellow); color:var(--board-dark); transform:scale(1.05); }
+.mem-card.matched { background:#27ae60; color:white; cursor:default; animation:matchPop 0.4s ease; }
+@keyframes matchPop { 0%{transform:scale(1)} 50%{transform:scale(1.15)} 100%{transform:scale(1)} }
+.mem-card.wrong-flip { background:var(--pencil-red); animation:shake 0.4s ease; }
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-4px)} 75%{transform:translateX(4px)} }
+
+/* QUIZ GAME */
+.quiz-question { font-family:'Caveat',cursive; font-size:1.8rem; color:var(--board-dark); margin-bottom:8px; }
+.quiz-emoji { font-size:3rem; margin-bottom:12px; display:block; }
+.quiz-options { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px; }
+.quiz-opt { font-family:'Nunito',sans-serif; font-weight:700; font-size:0.95rem; padding:12px 16px; background:white; border:3px solid var(--paper-line); border-radius:10px; cursor:pointer; transition:all 0.15s; text-align:center; }
+.quiz-opt:hover { border-color:var(--ink-blue); background:#f0f4ff; }
+.quiz-opt.correct-opt { border-color:#27ae60; background:#eafaf1; color:#27ae60; }
+.quiz-opt.wrong-opt { border-color:var(--pencil-red); background:#fdf2f2; color:var(--pencil-red); }
+.quiz-progress { display:flex; gap:6px; margin-bottom:20px; }
+.quiz-dot { width:14px; height:14px; border-radius:50%; background:#ddd; transition:background 0.3s; }
+.quiz-dot.done { background:var(--board-green); }
+.quiz-dot.wrong { background:var(--pencil-red); }
+.quiz-dot.current { background:var(--chalk-yellow); box-shadow:0 0 0 2px var(--board-green); }
+.quiz-score-display { font-family:'Caveat',cursive; font-size:1.2rem; color:var(--board-dark); margin-bottom:16px; }
+
+/* HANGMAN */
+.hangman-word { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:20px 0; }
+.letter-box { width:36px; height:44px; border-bottom:3px solid var(--board-dark); display:flex; align-items:center; justify-content:center; font-family:'Caveat',cursive; font-size:1.6rem; font-weight:700; color:var(--board-dark); }
+.hangman-hint { font-family:'Caveat',cursive; font-size:1.2rem; color:#777; text-align:center; margin-bottom:16px; }
+.keyboard { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; max-width:400px; margin:0 auto; }
+.key-btn { width:36px; height:36px; font-family:'Nunito',sans-serif; font-weight:800; font-size:0.9rem; background:var(--paper-bg); border:2px solid var(--paper-line); border-radius:6px; cursor:pointer; transition:all 0.15s; display:flex; align-items:center; justify-content:center; }
+.key-btn:hover:not(:disabled) { background:var(--board-green); color:white; border-color:var(--board-green); }
+.key-btn:disabled { opacity:0.4; cursor:default; }
+.key-btn.used-correct { background:#27ae60; color:white; border-color:#27ae60; }
+.key-btn.used-wrong { background:#ddd; color:#aaa; border-color:#ddd; }
+.hangman-figure { font-size:4rem; text-align:center; margin:10px 0; min-height:60px; }
+.hangman-lives { font-family:'Caveat',cursive; font-size:1.1rem; color:var(--pencil-red); text-align:center; margin-bottom:10px; }
+
+/* LISTEN & WRITE */
+.listen-word-display { font-size:4rem; text-align:center; margin:16px 0 8px; }
+.listen-pt { font-family:'Caveat',cursive; font-size:2.5rem; font-weight:700; color:var(--board-dark); text-align:center; margin-bottom:4px; display:none; }
+.listen-input { width:100%; max-width:360px; display:block; margin:0 auto 12px; font-family:'Nunito',sans-serif; font-weight:700; font-size:1.1rem; padding:12px 16px; border:3px solid var(--paper-line); border-radius:8px; background:white; outline:none; text-align:center; transition:border-color 0.2s; }
+.listen-input:focus { border-color:var(--ink-blue); }
+.listen-btn { display:block; margin:0 auto 10px; font-family:'Nunito',sans-serif; font-weight:800; font-size:1rem; padding:12px 28px; background:var(--board-green); color:white; border:none; border-radius:8px; cursor:pointer; transition:all 0.15s; box-shadow:0 3px 0 var(--board-dark); }
+.listen-btn:hover { background:#1e4020; }
+.big-listen-btn { display:block; margin:10px auto; font-size:2.5rem; background:none; border:3px solid var(--board-green); border-radius:50%; width:70px; height:70px; cursor:pointer; transition:all 0.2s; }
+.big-listen-btn:hover { background:rgba(42,92,42,0.1); transform:scale(1.1); }
+
+/* MATCHING */
+.match-container { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+.match-col { display:flex; flex-direction:column; gap:8px; }
+.match-col-title { font-family:'Caveat',cursive; font-size:1.1rem; color:#888; margin-bottom:4px; text-align:center; }
+.match-item { padding:10px 14px; border:3px solid var(--paper-line); border-radius:8px; font-family:'Nunito',sans-serif; font-weight:700; font-size:0.9rem; cursor:pointer; transition:all 0.2s; text-align:center; background:white; }
+.match-item:hover { border-color:var(--board-green); }
+.match-item.selected { border-color:var(--chalk-yellow); background:#fff9e0; box-shadow:0 0 0 2px var(--chalk-yellow); }
+.match-item.matched { border-color:#27ae60; background:#eafaf1; color:#27ae60; cursor:default; }
+.match-item.wrong-match { border-color:var(--pencil-red); animation:shake 0.3s ease; }
+
+/* TIPS */
+.tip-card { background:var(--paper-bg); border-radius:8px; padding:16px 18px; margin-bottom:12px; border:2px solid var(--paper-line); display:flex; gap:14px; align-items:flex-start; }
+.tip-icon { font-size:2rem; flex-shrink:0; }
+.tip-body { flex:1; }
+.tip-title { font-family:'Caveat',cursive; font-size:1.3rem; font-weight:700; color:var(--board-dark); margin-bottom:4px; }
+.tip-text { font-size:0.9rem; color:#555; line-height:1.6; }
+.tip-example { margin-top:8px; background:rgba(44,91,44,0.08); border-left:3px solid var(--board-green); padding:6px 12px; border-radius:0 6px 6px 0; font-family:'Caveat',cursive; font-size:1.05rem; color:var(--board-dark); }
+
+/* PHRASES SECTION */
+.phrase-category { margin-bottom:24px; }
+.phrase-cat-title { font-family:'Caveat',cursive; font-size:1.4rem; font-weight:700; color:var(--board-dark); margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+.phrase-card { background:var(--paper-bg); border-radius:8px; padding:12px 16px; margin-bottom:8px; border:2px solid var(--paper-line); display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.phrase-pt { font-family:'Caveat',cursive; font-size:1.25rem; color:var(--board-dark); font-weight:700; }
+.phrase-de { font-size:0.88rem; color:#666; font-weight:600; }
+.phrase-speak { background:none; border:none; font-size:1.1rem; cursor:pointer; opacity:0.5; transition:opacity 0.2s; }
+.phrase-speak:hover { opacity:1; }
+
+/* CALENDAR */
+.calendar-section { margin-bottom:20px; }
+.cal-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:10px; }
+.cal-card { background:var(--paper-bg); border-radius:8px; padding:12px; border:2px solid var(--paper-line); border-top:5px solid var(--pencil-red); }
+.cal-date { font-family:'Caveat',cursive; font-size:1.05rem; color:var(--pencil-red); font-weight:700; }
+.cal-name-pt { font-family:'Caveat',cursive; font-size:1.2rem; color:var(--board-dark); font-weight:700; }
+.cal-name-de { font-size:0.82rem; color:#777; margin-top:2px; }
+.days-grid { display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin-bottom:16px; }
+.day-card { background:var(--paper-bg); border-radius:6px; padding:8px 4px; border:2px solid var(--paper-line); text-align:center; }
+.day-short { font-family:'Caveat',cursive; font-size:0.95rem; font-weight:700; color:var(--pencil-red); }
+.day-pt { font-family:'Caveat',cursive; font-size:0.9rem; color:var(--board-dark); font-weight:700; }
+.day-de { font-size:0.72rem; color:#888; }
+
+/* PROGRESS */
+.progress-board { background:var(--board-dark); border-radius:10px; padding:22px; color:var(--chalk-white); margin-bottom:18px; position:relative; overflow:hidden; }
+.progress-board::before { content:''; position:absolute; inset:0; background:repeating-linear-gradient(transparent,transparent 31px,rgba(255,255,255,0.03) 31px,rgba(255,255,255,0.03) 32px); }
+.progress-title { font-family:'Caveat',cursive; font-size:1.7rem; margin-bottom:16px; position:relative; }
+.stars-row { display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; position:relative; }
+.big-star { font-size:2rem; filter:grayscale(0.6); transition:filter 0.3s; }
+.big-star.earned { filter:grayscale(0); animation:starPop 0.4s ease; }
+@keyframes starPop { 0%{transform:scale(0)} 70%{transform:scale(1.3)} 100%{transform:scale(1)} }
+.progress-bar-wrap { background:rgba(255,255,255,0.15); border-radius:20px; height:16px; overflow:hidden; margin-bottom:6px; position:relative; }
+.progress-bar-fill { height:100%; background:linear-gradient(90deg,var(--chalk-yellow),#f39c12); border-radius:20px; transition:width 0.6s ease; }
+.progress-label { font-family:'Caveat',cursive; font-size:1rem; opacity:0.8; position:relative; }
+.medals-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:10px; margin-top:14px; }
+.medal { background:var(--paper-bg); border-radius:10px; padding:14px 10px; text-align:center; border:2px solid var(--paper-line); opacity:0.4; transition:opacity 0.3s; }
+.medal.earned-medal { opacity:1; box-shadow:0 3px 10px rgba(0,0,0,0.1); }
+.medal-icon { font-size:2.2rem; margin-bottom:6px; }
+.medal-name { font-family:'Caveat',cursive; font-size:1rem; font-weight:700; color:var(--board-dark); }
+.medal-desc { font-size:0.75rem; color:#888; margin-top:2px; }
+.streak-box { background:linear-gradient(135deg,#e67e22,#f39c12); border-radius:10px; padding:16px 20px; color:white; text-align:center; margin-bottom:14px; }
+.streak-num { font-family:'Caveat',cursive; font-size:3rem; font-weight:700; line-height:1; }
+.streak-label { font-family:'Caveat',cursive; font-size:1.1rem; opacity:0.9; }
+
+/* CONFETTI */
+.confetti-piece { position:fixed; top:-10px; width:10px; height:14px; border-radius:2px; animation:confettiFall linear forwards; z-index:9999; pointer-events:none; }
+@keyframes confettiFall { to { transform:translateY(110vh) rotate(720deg); opacity:0; } }
+
+/* SCORE BADGE */
+.score-badge { position:fixed; bottom:20px; right:20px; background:var(--board-dark); color:var(--chalk-yellow); font-family:'Caveat',cursive; font-size:1.2rem; font-weight:700; padding:8px 16px; border-radius:30px; box-shadow:0 4px 16px rgba(0,0,0,0.3); z-index:100; display:flex; align-items:center; gap:7px; border:2px solid var(--chalk-yellow); }
+
+/* GAME RESULT */
+.game-result { text-align:center; padding:30px 20px; }
+.result-emoji { font-size:4rem; margin-bottom:12px; }
+.result-title { font-family:'Caveat',cursive; font-size:2.2rem; font-weight:700; color:var(--board-dark); margin-bottom:8px; }
+.result-score { font-family:'Caveat',cursive; font-size:1.4rem; color:#666; margin-bottom:20px; }
+.play-again-btn { font-family:'Nunito',sans-serif; font-weight:800; font-size:1rem; padding:12px 28px; background:var(--board-green); color:white; border:none; border-radius:8px; cursor:pointer; transition:all 0.15s; box-shadow:0 3px 0 var(--board-dark); }
+.play-again-btn:hover { background:#1e4020; }
+
+@media(max-width:600px){
+  .blackboard{margin:0 6px;padding:16px 10px 22px;}
+  .content-area{margin:0 6px;padding:14px 10px 28px;overflow-x:hidden;}
+  .board-title{font-size:1.9rem;}
+  .board-nav{gap:6px;}
+  .board-nav-btn{font-size:1rem;padding:7px 12px;}
+  .dict-grid{grid-template-columns:1fr 1fr;}
+  .memory-grid{grid-template-columns:repeat(4,1fr);gap:5px;max-width:100%;}
+  .match-container{grid-template-columns:1fr 1fr;gap:10px;}
+  .quiz-options{grid-template-columns:1fr;}
+  .chalk-tray{gap:6px;}
+  .game-panel{padding:14px 10px;}
+  .games-grid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="wood-top"></div>
+<div class="chalk-tray">
+  <div class="chalk-stick chalk-white-s"></div>
+  <div class="chalk-stick chalk-yellow-s"></div>
+  <div class="chalk-stick chalk-blue-s"></div>
+  <div class="chalk-stick chalk-red-s"></div>
+  <div class="lang-switch">
+    <button class="lang-btn active" id="btn-de" onclick="setLang('de')">🇩🇪 DE</button>
+    <button class="lang-btn" id="btn-pt" onclick="setLang('pt')">🇵🇹 PT</button>
+  </div>
+</div>
+
+<div class="blackboard">
+  <div class="board-stars"><span style="font-size:1.1rem;opacity:0.6">⭐⭐⭐</span></div>
+  <div class="board-title" id="board-title">Português lernen! 🇵🇹</div>
+  <div class="board-subtitle" id="board-subtitle">Willkommen in Portugal — vamos aprender juntos!</div>
+  <nav class="board-nav">
+    <button class="board-nav-btn active" onclick="showSection('dictionary')" id="nav-dict">📖 <span data-de="Wörterbuch" data-pt="Dicionário">Wörterbuch</span></button>
+    <button class="board-nav-btn" onclick="showSection('phrases')" id="nav-phrases">💬 <span data-de="Phrasen" data-pt="Frases">Phrasen</span></button>
+    <button class="board-nav-btn" onclick="showSection('exercises')" id="nav-ex">✏️ <span data-de="Übungen" data-pt="Exercícios">Übungen</span></button>
+    <button class="board-nav-btn" onclick="showSection('games')" id="nav-games">🎮 <span data-de="Spiele" data-pt="Jogos">Spiele</span></button>
+    <button class="board-nav-btn" onclick="showSection('calendar')" id="nav-cal">📅 <span data-de="Kalender" data-pt="Calendário">Kalender</span></button>
+    <button class="board-nav-btn" onclick="showSection('tips')" id="nav-tips">💡 <span data-de="Tipps" data-pt="Dicas">Tipps</span></button>
+    <button class="board-nav-btn" onclick="showSection('progress')" id="nav-prog">🏆 <span data-de="Fortschritt" data-pt="Progresso">Fortschritt</span></button>
+  </nav>
+</div>
+
+<div class="content-area">
+
+<!-- DICTIONARY -->
+<div class="section active" id="section-dictionary">
+  <div class="section-header"><span id="dict-heading">Wörterbuch</span> · <span style="color:#888;font-size:1.3rem" id="dict-sub">Portugiesisch ↔ Deutsch</span></div>
+  <div class="dict-search-row">
+    <input class="dict-search" type="text" id="searchInput" placeholder="Suchen / Pesquisar..." oninput="filterDict()">
+  </div>
+  <div class="category-pills" id="catPills"></div>
+  <div class="dict-grid" id="dictGrid"></div>
+  <div class="dict-empty" id="dictEmpty">Kein Wort gefunden 😕</div>
+</div>
+
+<!-- PHRASES -->
+<div class="section" id="section-phrases">
+  <div class="section-header"><span id="phrases-heading">Wichtige Phrasen</span></div>
+  <div id="phrasesContainer"></div>
+</div>
+
+<!-- EXERCISES -->
+<div class="section" id="section-exercises">
+  <div class="section-header"><span id="ex-heading">Übungen</span> · <span style="color:#888;font-size:1.3rem" id="ex-sub">Übersetze die Sätze!</span></div>
+  <div id="exercisesContainer"></div>
+</div>
+
+<!-- GAMES -->
+<div class="section" id="section-games">
+  <div class="section-header"><span id="games-heading">Spiele</span></div>
+  <div id="gamesMenu">
+    <div class="games-grid">
+      <div class="game-card" onclick="startGame('memory')">
+        <div class="game-icon">🃏</div>
+        <div class="game-name" data-de="Gedächtnisspiel" data-pt="Jogo da Memória">Gedächtnisspiel</div>
+        <div class="game-desc" data-de="Finde die passenden Paare: Portugiesisch und Emoji!" data-pt="Encontra os pares: Português e Emoji!">Finde die passenden Paare: Portugiesisch und Emoji!</div>
+      </div>
+      <div class="game-card" onclick="startGame('quiz')">
+        <div class="game-icon">❓</div>
+        <div class="game-name" data-de="Wörter-Quiz" data-pt="Quiz de Palavras">Wörter-Quiz</div>
+        <div class="game-desc" data-de="Höre das Wort und wähle die richtige Übersetzung!" data-pt="Ouve a palavra e escolhe a tradução correta!">Höre das Wort und wähle die richtige Übersetzung!</div>
+      </div>
+      <div class="game-card" onclick="startGame('hangman')">
+        <div class="game-icon">🎯</div>
+        <div class="game-name" data-de="Galgenmännchen" data-pt="Forca">Galgenmännchen</div>
+        <div class="game-desc" data-de="Rate das portugiesische Wort Buchstabe für Buchstabe!" data-pt="Adivinha a palavra portuguesa letra a letra!">Rate das portugiesische Wort Buchstabe für Buchstabe!</div>
+      </div>
+      <div class="game-card" onclick="startGame('listen')">
+        <div class="game-icon">👂</div>
+        <div class="game-name" data-de="Hör & Schreib" data-pt="Ouve & Escreve">Hör & Schreib</div>
+        <div class="game-desc" data-de="Höre das portugiesische Wort und schreibe es auf!" data-pt="Ouve a palavra em português e escreve-a!">Höre das portugiesische Wort und schreibe es auf!</div>
+      </div>
+      <div class="game-card" onclick="startGame('match')">
+        <div class="game-icon">🔗</div>
+        <div class="game-name" data-de="Verbinde!" data-pt="Liga!">Verbinde!</div>
+        <div class="game-desc" data-de="Verbinde jede portugiesische Wort mit der deutschen Übersetzung!" data-pt="Liga cada palavra portuguesa com a tradução alemã!">Verbinde jedes Wort!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEMORY -->
+  <div class="game-panel" id="game-memory">
+    <button class="game-back-btn" onclick="backToGames()" data-de="← Zurück zu Spielen" data-pt="← Voltar aos Jogos">← Zurück zu Spielen</button>
+    <div class="game-title">🃏 <span data-de="Gedächtnisspiel" data-pt="Jogo da Memória">Gedächtnisspiel</span></div>
+    <div style="font-family:'Caveat',cursive;font-size:1.1rem;color:#666;margin-bottom:14px;" id="memStatus">Finde alle Paare!</div>
+    <div class="memory-grid" id="memoryGrid"></div>
+    <div class="game-result" id="memResult" style="display:none">
+      <div class="result-emoji">🎉</div>
+      <div class="result-title" data-de="Super gemacht!" data-pt="Muito bem!">Super gemacht!</div>
+      <div class="result-score" id="memResultScore"></div>
+      <button class="play-again-btn" onclick="startGame('memory')" data-de="Nochmal spielen!" data-pt="Jogar outra vez!">Nochmal spielen!</button>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="game-panel" id="game-quiz">
+    <button class="game-back-btn" onclick="backToGames()" data-de="← Zurück zu Spielen" data-pt="← Voltar aos Jogos">← Zurück zu Spielen</button>
+    <div class="game-title">❓ <span data-de="Wörter-Quiz" data-pt="Quiz de Palavras">Wörter-Quiz</span></div>
+    <div class="quiz-progress" id="quizProgress"></div>
+    <div class="quiz-score-display" id="quizScoreDisplay">⭐ 0 / 10</div>
+    <div id="quizContent">
+      <span class="quiz-emoji" id="quizEmoji">🍎</span>
+      <div class="quiz-question" id="quizQuestion">Was bedeutet dieses Wort?</div>
+      <div style="font-family:'Caveat',cursive;font-size:1.8rem;color:var(--board-dark);margin-bottom:8px;" id="quizWord">Maçã</div>
+      <div class="quiz-options" id="quizOptions"></div>
+    </div>
+    <div class="game-result" id="quizResult" style="display:none">
+      <div class="result-emoji" id="quizResultEmoji">🎉</div>
+      <div class="result-title" id="quizResultTitle">Super!</div>
+      <div class="result-score" id="quizResultScore"></div>
+      <button class="play-again-btn" onclick="startGame('quiz')" data-de="Nochmal spielen!" data-pt="Jogar outra vez!">Nochmal spielen!</button>
+    </div>
+  </div>
+
+  <!-- HANGMAN -->
+  <div class="game-panel" id="game-hangman">
+    <button class="game-back-btn" onclick="backToGames()" data-de="← Zurück zu Spielen" data-pt="← Voltar aos Jogos">← Zurück zu Spielen</button>
+    <div class="game-title">🎯 <span data-de="Galgenmännchen" data-pt="Forca">Galgenmännchen</span></div>
+    <div class="hangman-figure" id="hangFigure">😊</div>
+    <div class="hangman-lives" id="hangLives"></div>
+    <div class="hangman-hint" id="hangHint"></div>
+    <div class="hangman-word" id="hangWord"></div>
+    <div class="keyboard" id="hangKeyboard"></div>
+    <div class="game-result" id="hangResult" style="display:none">
+      <div class="result-emoji" id="hangResultEmoji">🎉</div>
+      <div class="result-title" id="hangResultTitle"></div>
+      <div class="result-score" id="hangResultScore"></div>
+      <button class="play-again-btn" onclick="startGame('hangman')" data-de="Nochmal spielen!" data-pt="Jogar outra vez!">Nochmal spielen!</button>
+    </div>
+  </div>
+
+  <!-- LISTEN -->
+  <div class="game-panel" id="game-listen">
+    <button class="game-back-btn" onclick="backToGames()" data-de="← Zurück zu Spielen" data-pt="← Voltar aos Jogos">← Zurück zu Spielen</button>
+    <div class="game-title">👂 <span data-de="Hör & Schreib" data-pt="Ouve & Escreve">Hör & Schreib</span></div>
+    <div class="quiz-score-display" id="listenScoreDisplay">⭐ 0 / 10</div>
+    <div class="quiz-progress" id="listenProgress"></div>
+    <div id="listenContent">
+      <div class="listen-word-display" id="listenEmoji">🎵</div>
+      <button class="big-listen-btn" id="listenPlayBtn" onclick="listenPlay()" title="Anhören">🔊</button>
+      <p style="font-family:'Caveat',cursive;font-size:1rem;color:#888;text-align:center;margin-bottom:12px;" id="listenInstruct">Drücke 🔊 und schreibe was du hörst!</p>
+      <div class="listen-pt" id="listenReveal"></div>
+      <input class="listen-input" type="text" id="listenInput" placeholder="Schreibe das Wort auf Portugiesisch..." autocomplete="off">
+      <button class="listen-btn" onclick="listenCheck()" id="listenCheckBtn">✓ <span data-de="Prüfen" data-pt="Verificar">Prüfen</span></button>
+      <div class="feedback-msg" id="listenFb" style="text-align:center;font-size:1rem;margin-top:6px;"></div>
+    </div>
+    <div class="game-result" id="listenResult" style="display:none">
+      <div class="result-emoji" id="listenResultEmoji">🎉</div>
+      <div class="result-title" id="listenResultTitle"></div>
+      <div class="result-score" id="listenResultScore"></div>
+      <button class="play-again-btn" onclick="startGame('listen')" data-de="Nochmal spielen!" data-pt="Jogar outra vez!">Nochmal spielen!</button>
+    </div>
+  </div>
+
+  <!-- MATCH -->
+  <div class="game-panel" id="game-match">
+    <button class="game-back-btn" onclick="backToGames()" data-de="← Zurück zu Spielen" data-pt="← Voltar aos Jogos">← Zurück zu Spielen</button>
+    <div class="game-title">🔗 <span data-de="Verbinde!" data-pt="Liga!">Verbinde!</span></div>
+    <div style="font-family:'Caveat',cursive;font-size:1.1rem;color:#666;margin-bottom:14px;" id="matchStatus"></div>
+    <div class="match-container">
+      <div class="match-col">
+        <div class="match-col-title">🇵🇹 Português</div>
+        <div id="matchLeft"></div>
+      </div>
+      <div class="match-col">
+        <div class="match-col-title">🇩🇪 Deutsch</div>
+        <div id="matchRight"></div>
+      </div>
+    </div>
+    <div class="game-result" id="matchResult" style="display:none">
+      <div class="result-emoji">🎉</div>
+      <div class="result-title" data-de="Perfekt!" data-pt="Perfeito!">Perfekt!</div>
+      <div class="result-score" id="matchResultScore"></div>
+      <button class="play-again-btn" onclick="startGame('match')" data-de="Nochmal spielen!" data-pt="Jogar outra vez!">Nochmal spielen!</button>
+    </div>
+  </div>
+</div>
+
+<!-- CALENDAR -->
+<div class="section" id="section-calendar">
+  <div class="section-header"><span id="cal-heading">Kalender & Zeit</span></div>
+  <div id="calendarContainer"></div>
+</div>
+
+<!-- TIPS -->
+<div class="section" id="section-tips">
+  <div class="section-header"><span id="tips-heading">Lerntipps</span></div>
+  <div id="tipsContainer"></div>
+</div>
+
+<!-- PROGRESS -->
+<div class="section" id="section-progress">
+  <div class="section-header"><span id="prog-heading">Mein Fortschritt</span></div>
+  <div class="streak-box">
+    <div class="streak-num" id="streakNum">🔥 1</div>
+    <div class="streak-label" data-de="Tag(e) in Folge gelernt!" data-pt="dia(s) seguidos a aprender!">Tag(e) in Folge gelernt!</div>
+  </div>
+  <div class="progress-board">
+    <div class="progress-title">⭐ <span data-de="Gesammelte Sterne" data-pt="Estrelas ganhas">Gesammelte Sterne</span></div>
+    <div class="stars-row" id="starsRow"></div>
+    <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBar" style="width:0%"></div></div>
+    <div class="progress-label" id="progressLabel"></div>
+  </div>
+  <div style="font-family:'Caveat',cursive;font-size:1.4rem;margin-bottom:12px;color:var(--board-dark);">🏅 <span data-de="Medaillen" data-pt="Medalhas">Medaillen</span></div>
+  <div class="medals-grid" id="medalsGrid"></div>
+</div>
+
+</div><!-- end content-area -->
+
+<div class="score-badge" id="scoreBadge">⭐ <span id="scoreNum">0</span></div>
+
+<script>
+// ===================== ALL DATA =====================
+const words = [
+  {pt:'Olá',de:'Hallo',phonetic:'[o-LAH]',emoji:'👋',cat:'school'},
+  {pt:'Obrigado',de:'Danke (Junge)',phonetic:'[ob-ree-GAH-doo]',emoji:'🙏',cat:'school'},
+  {pt:'Obrigada',de:'Danke (Mädchen)',phonetic:'[ob-ree-GAH-da]',emoji:'🙏',cat:'school'},
+  {pt:'Por favor',de:'Bitte',phonetic:'[por fa-VOR]',emoji:'✋',cat:'school'},
+  {pt:'Sim',de:'Ja',phonetic:'[seen]',emoji:'✅',cat:'school'},
+  {pt:'Não',de:'Nein',phonetic:'[now]',emoji:'❌',cat:'school'},
+  {pt:'Bom dia',de:'Guten Morgen',phonetic:'[bom DEE-a]',emoji:'🌅',cat:'school'},
+  {pt:'Boa tarde',de:'Guten Nachmittag',phonetic:'[boa TAR-de]',emoji:'☀️',cat:'school'},
+  {pt:'Boa noite',de:'Gute Nacht',phonetic:'[boa NOY-te]',emoji:'🌙',cat:'school'},
+  {pt:'A escola',de:'Die Schule',phonetic:'[a es-KO-la]',emoji:'🏫',cat:'school'},
+  {pt:'O caderno',de:'Das Heft',phonetic:'[o ka-DER-no]',emoji:'📓',cat:'school'},
+  {pt:'O livro',de:'Das Buch',phonetic:'[o LEE-vroo]',emoji:'📚',cat:'school'},
+  {pt:'O lápis',de:'Der Bleistift',phonetic:'[o LA-peesh]',emoji:'✏️',cat:'school'},
+  {pt:'A caneta',de:'Der Kugelschreiber',phonetic:'[a ka-NAY-ta]',emoji:'🖊️',cat:'school'},
+  {pt:'A professora',de:'Die Lehrerin',phonetic:'[a pro-fe-SO-ra]',emoji:'👩‍🏫',cat:'school'},
+  {pt:'O professor',de:'Der Lehrer',phonetic:'[o pro-fe-SOR]',emoji:'👨‍🏫',cat:'school'},
+  {pt:'A mesa',de:'Der Tisch',phonetic:'[a MAY-za]',emoji:'🪑',cat:'school'},
+  {pt:'A mochila',de:'Der Rucksack',phonetic:'[a mo-SHEE-la]',emoji:'🎒',cat:'school'},
+  {pt:'A borracha',de:'Der Radiergummi',phonetic:'[a bo-RAH-sha]',emoji:'🩹',cat:'school'},
+  {pt:'A régua',de:'Das Lineal',phonetic:'[a RAY-gua]',emoji:'📏',cat:'school'},
+  {pt:'A maçã',de:'Der Apfel',phonetic:'[a ma-SAH]',emoji:'🍎',cat:'food'},
+  {pt:'O pão',de:'Das Brot',phonetic:'[o pow]',emoji:'🍞',cat:'food'},
+  {pt:'O leite',de:'Die Milch',phonetic:'[o LAY-te]',emoji:'🥛',cat:'food'},
+  {pt:'A água',de:'Das Wasser',phonetic:'[a AH-gua]',emoji:'💧',cat:'food'},
+  {pt:'O bolo',de:'Der Kuchen',phonetic:'[o BO-lo]',emoji:'🎂',cat:'food'},
+  {pt:'A laranja',de:'Die Orange',phonetic:'[a la-RAN-zha]',emoji:'🍊',cat:'food'},
+  {pt:'O queijo',de:'Der Käse',phonetic:'[o KAY-zho]',emoji:'🧀',cat:'food'},
+  {pt:'O frango',de:'Das Hähnchen',phonetic:'[o FRAN-goo]',emoji:'🍗',cat:'food'},
+  {pt:'A sopa',de:'Die Suppe',phonetic:'[a SO-pa]',emoji:'🍲',cat:'food'},
+  {pt:'O gelado',de:'Das Eis',phonetic:'[o zhee-LAH-doo]',emoji:'🍦',cat:'food'},
+  {pt:'O sumo',de:'Der Saft',phonetic:'[o SOO-moo]',emoji:'🧃',cat:'food'},
+  {pt:'A banana',de:'Die Banane',phonetic:'[a ba-NA-na]',emoji:'🍌',cat:'food'},
+  {pt:'O vermelho',de:'Rot',phonetic:'[o ver-MAY-lyo]',emoji:'🔴',cat:'colors'},
+  {pt:'O azul',de:'Blau',phonetic:'[o a-ZOOL]',emoji:'🔵',cat:'colors'},
+  {pt:'O verde',de:'Grün',phonetic:'[o VER-de]',emoji:'🟢',cat:'colors'},
+  {pt:'O amarelo',de:'Gelb',phonetic:'[o a-ma-RAY-lo]',emoji:'🟡',cat:'colors'},
+  {pt:'O branco',de:'Weiß',phonetic:'[o BRAN-koo]',emoji:'⬜',cat:'colors'},
+  {pt:'O preto',de:'Schwarz',phonetic:'[o PRAY-too]',emoji:'⬛',cat:'colors'},
+  {pt:'O cor-de-rosa',de:'Rosa',phonetic:'[o kor-de-RO-za]',emoji:'🩷',cat:'colors'},
+  {pt:'O laranja',de:'Orange (Farbe)',phonetic:'[o la-RAN-zha]',emoji:'🟠',cat:'colors'},
+  {pt:'O roxo',de:'Lila / Violett',phonetic:'[o RO-sho]',emoji:'🟣',cat:'colors'},
+  {pt:'O castanho',de:'Braun',phonetic:'[o kas-TAN-yo]',emoji:'🟤',cat:'colors'},
+  {pt:'O cão',de:'Der Hund',phonetic:'[o kow]',emoji:'🐶',cat:'animals'},
+  {pt:'O gato',de:'Die Katze',phonetic:'[o GAH-too]',emoji:'🐱',cat:'animals'},
+  {pt:'O pássaro',de:'Der Vogel',phonetic:'[o PAS-a-roo]',emoji:'🐦',cat:'animals'},
+  {pt:'O peixe',de:'Der Fisch',phonetic:'[o PAY-she]',emoji:'🐟',cat:'animals'},
+  {pt:'O coelho',de:'Das Kaninchen',phonetic:'[o koo-AY-lyo]',emoji:'🐰',cat:'animals'},
+  {pt:'O cavalo',de:'Das Pferd',phonetic:'[o ka-VAH-lo]',emoji:'🐴',cat:'animals'},
+  {pt:'O elefante',de:'Der Elefant',phonetic:'[o e-le-FAN-te]',emoji:'🐘',cat:'animals'},
+  {pt:'A vaca',de:'Die Kuh',phonetic:'[a VAH-ka]',emoji:'🐄',cat:'animals'},
+  {pt:'A galinha',de:'Das Huhn',phonetic:'[a ga-LEEN-ya]',emoji:'🐓',cat:'animals'},
+  {pt:'Um',de:'Eins / Ein',phonetic:'[oom]',emoji:'1️⃣',cat:'numbers'},
+  {pt:'Dois',de:'Zwei',phonetic:'[doysh]',emoji:'2️⃣',cat:'numbers'},
+  {pt:'Três',de:'Drei',phonetic:'[tresh]',emoji:'3️⃣',cat:'numbers'},
+  {pt:'Quatro',de:'Vier',phonetic:'[KWA-troo]',emoji:'4️⃣',cat:'numbers'},
+  {pt:'Cinco',de:'Fünf',phonetic:'[SEEN-koo]',emoji:'5️⃣',cat:'numbers'},
+  {pt:'Seis',de:'Sechs',phonetic:'[saysh]',emoji:'6️⃣',cat:'numbers'},
+  {pt:'Sete',de:'Sieben',phonetic:'[SAY-te]',emoji:'7️⃣',cat:'numbers'},
+  {pt:'Oito',de:'Acht',phonetic:'[OY-too]',emoji:'8️⃣',cat:'numbers'},
+  {pt:'Nove',de:'Neun',phonetic:'[NO-ve]',emoji:'9️⃣',cat:'numbers'},
+  {pt:'Dez',de:'Zehn',phonetic:'[desh]',emoji:'🔟',cat:'numbers'},
+  {pt:'Vinte',de:'Zwanzig',phonetic:'[VEEN-te]',emoji:'2️⃣0️⃣',cat:'numbers'},
+  {pt:'Cem',de:'Hundert',phonetic:'[sem]',emoji:'💯',cat:'numbers'},
+  {pt:'A mãe',de:'Die Mutter / Mama',phonetic:'[a mah]',emoji:'👩',cat:'family'},
+  {pt:'O pai',de:'Der Vater / Papa',phonetic:'[o pie]',emoji:'👨',cat:'family'},
+  {pt:'O irmão',de:'Der Bruder',phonetic:'[o eer-MOW]',emoji:'👦',cat:'family'},
+  {pt:'A irmã',de:'Die Schwester',phonetic:'[a eer-MAH]',emoji:'👧',cat:'family'},
+  {pt:'O avô',de:'Der Opa / Großvater',phonetic:'[o a-VOH]',emoji:'👴',cat:'family'},
+  {pt:'A avó',de:'Die Oma / Großmutter',phonetic:'[a a-VOH]',emoji:'👵',cat:'family'},
+  {pt:'O bebé',de:'Das Baby',phonetic:'[o be-BAY]',emoji:'👶',cat:'family'},
+  {pt:'O amigo',de:'Der Freund',phonetic:'[o a-MEE-goo]',emoji:'🧑',cat:'friends'},
+  {pt:'A amiga',de:'Die Freundin',phonetic:'[a a-MEE-ga]',emoji:'👩',cat:'friends'},
+  {pt:'Como te chamas?',de:'Wie heißt du?',phonetic:'[KO-mo te SHA-mash]',emoji:'❓',cat:'friends'},
+  {pt:'Chamo-me...',de:'Ich heiße...',phonetic:'[SHA-mo-me]',emoji:'🏷️',cat:'friends'},
+  {pt:'Quantos anos tens?',de:'Wie alt bist du?',phonetic:'[KWAN-tosh AN-osh tensh]',emoji:'🎂',cat:'friends'},
+  {pt:'Tenho ... anos',de:'Ich bin ... Jahre alt',phonetic:'[TEN-yo AN-osh]',emoji:'🎈',cat:'friends'},
+  {pt:'Queres brincar?',de:'Willst du spielen?',phonetic:'[KAY-resh breen-KAR]',emoji:'⚽',cat:'friends'},
+  {pt:'Vamos jogar!',de:'Lass uns spielen!',phonetic:'[VAH-mosh zhoo-GAR]',emoji:'🎮',cat:'friends'},
+  {pt:'Segunda-feira',de:'Montag',phonetic:'[se-GON-da FAY-ra]',emoji:'1️⃣',cat:'time'},
+  {pt:'Terça-feira',de:'Dienstag',phonetic:'[TER-sa FAY-ra]',emoji:'2️⃣',cat:'time'},
+  {pt:'Quarta-feira',de:'Mittwoch',phonetic:'[KWAR-ta FAY-ra]',emoji:'3️⃣',cat:'time'},
+  {pt:'Quinta-feira',de:'Donnerstag',phonetic:'[KEEN-ta FAY-ra]',emoji:'4️⃣',cat:'time'},
+  {pt:'Sexta-feira',de:'Freitag',phonetic:'[SESH-ta FAY-ra]',emoji:'5️⃣',cat:'time'},
+  {pt:'Sábado',de:'Samstag',phonetic:'[SAH-ba-doo]',emoji:'🎉',cat:'time'},
+  {pt:'Domingo',de:'Sonntag',phonetic:'[do-MEEN-goo]',emoji:'😴',cat:'time'},
+  {pt:'Hoje',de:'Heute',phonetic:'[O-zhe]',emoji:'📅',cat:'time'},
+  {pt:'Amanhã',de:'Morgen',phonetic:'[a-ma-NYAH]',emoji:'🌅',cat:'time'},
+  {pt:'Ontem',de:'Gestern',phonetic:'[ON-tem]',emoji:'⬅️',cat:'time'},
+  {pt:'A hora',de:'Die Stunde / Uhrzeit',phonetic:'[a O-ra]',emoji:'🕐',cat:'time'},
+  {pt:'A escola',de:'Die Schule',phonetic:'[a es-KO-la]',emoji:'🏫',cat:'places'},
+  {pt:'A praia',de:'Der Strand',phonetic:'[a PRIE-a]',emoji:'🏖️',cat:'places'},
+  {pt:'O supermercado',de:'Der Supermarkt',phonetic:'[o soo-per-mer-KAH-doo]',emoji:'🛒',cat:'places'},
+  {pt:'A farmácia',de:'Die Apotheke',phonetic:'[a far-MAH-see-a]',emoji:'💊',cat:'places'},
+  {pt:'O hospital',de:'Das Krankenhaus',phonetic:'[o os-pee-TAL]',emoji:'🏥',cat:'places'},
+  {pt:'O parque',de:'Der Park',phonetic:'[o PAR-ke]',emoji:'🌳',cat:'places'},
+  {pt:'A biblioteca',de:'Die Bibliothek',phonetic:'[a bi-blio-TAY-ka]',emoji:'📚',cat:'places'},
+  {pt:'O café',de:'Das Café',phonetic:'[o ka-FAY]',emoji:'☕',cat:'places'},
+  {pt:'O museu',de:'Das Museum',phonetic:'[o moo-ZAY-oo]',emoji:'🏛️',cat:'places'},
+];
+
+const exercises = [
+  {pt:'Olá! Como te chamas?',de:'Hallo! Wie heißt du?',hint:'Begrüßung + Name fragen'},
+  {pt:'Eu gosto de comer pão com queijo.',de:'Ich esse gerne Brot mit Käse.',hint:'Essen'},
+  {pt:'O meu gato é preto e branco.',de:'Meine Katze ist schwarz und weiß.',hint:'Tiere + Farben'},
+  {pt:'A professora escreve no caderno.',de:'Die Lehrerin schreibt ins Heft.',hint:'Schule'},
+  {pt:'Tenho cinco lápis amarelos.',de:'Ich habe fünf gelbe Bleistifte.',hint:'Zahlen + Schule + Farben'},
+  {pt:'Bom dia! Queres beber leite?',de:'Guten Morgen! Willst du Milch trinken?',hint:'Morgengruß + Essen'},
+  {pt:'O meu irmão tem um coelho branco.',de:'Mein Bruder hat ein weißes Kaninchen.',hint:'Familie + Tiere'},
+  {pt:'Por favor, onde fica a escola?',de:'Bitte, wo ist die Schule?',hint:'Höflichkeit + Schule'},
+  {pt:'Hoje é segunda-feira. Amanhã é terça.',de:'Heute ist Montag. Morgen ist Dienstag.',hint:'Wochentage'},
+  {pt:'A praia fica perto do parque.',de:'Der Strand ist in der Nähe des Parks.',hint:'Orte in Portugal'},
+];
+
+const phrases = [
+  { category: {de:'👋 Begrüßungen', pt:'👋 Cumprimentos'}, items: [
+    {pt:'Olá! Tudo bem?',de:'Hallo! Alles gut?'},{pt:'Tudo bem, obrigado!',de:'Alles gut, danke!'},{pt:'Até logo!',de:'Bis später!'},{pt:'Até amanhã!',de:'Bis morgen!'},{pt:'Boa sorte!',de:'Viel Glück!'},{pt:'Com licença.',de:'Entschuldigung.'},
+  ]},
+  { category: {de:'🏫 In der Schule', pt:'🏫 Na Escola'}, items: [
+    {pt:'Não entendo.',de:'Ich verstehe nicht.'},{pt:'Podes repetir, por favor?',de:'Kannst du bitte wiederholen?'},{pt:'Como se diz... em português?',de:'Wie sagt man ... auf Portugiesisch?'},{pt:'Posso ir à casa de banho?',de:'Darf ich auf die Toilette?'},{pt:'Preciso de ajuda.',de:'Ich brauche Hilfe.'},{pt:'Já acabei!',de:'Ich bin fertig!'},
+  ]},
+  { category: {de:'⚽ Mit Freunden spielen', pt:'⚽ Brincar com Amigos'}, items: [
+    {pt:'Queres brincar comigo?',de:'Willst du mit mir spielen?'},{pt:'Vamos jogar à bola!',de:'Lass uns Fußball spielen!'},{pt:'É a minha vez!',de:'Ich bin dran!'},{pt:'Ganhei!',de:'Ich habe gewonnen!'},{pt:'Perdi.',de:'Ich habe verloren.'},{pt:'Mais uma vez!',de:'Noch einmal!'},
+  ]},
+  { category: {de:'🛒 Im Alltag', pt:'🛒 No Dia a Dia'}, items: [
+    {pt:'Quanto custa?',de:'Wie viel kostet das?'},{pt:'Uma bola de gelado, por favor!',de:'Eine Kugel Eis, bitte!'},{pt:'Onde fica...?',de:'Wo ist...?'},{pt:'Estou com fome.',de:'Ich habe Hunger.'},{pt:'Estou com sede.',de:'Ich habe Durst.'},{pt:'Estou cansado/a.',de:'Ich bin müde.'},
+  ]},
+  { category: {de:'😊 Gefühle', pt:'😊 Sentimentos'}, items: [
+    {pt:'Estou feliz!',de:'Ich bin glücklich!'},{pt:'Estou triste.',de:'Ich bin traurig.'},{pt:'Estou com medo.',de:'Ich habe Angst.'},{pt:'Gosto muito!',de:'Das mag ich sehr!'},{pt:'Não gosto.',de:'Das mag ich nicht.'},{pt:'É muito giro!',de:'Das ist sehr cool!'},
+  ]},
+];
+
+const tips = [
+  {icon:'🔤',titleDe:'Das Alphabet ist ähnlich!',titlePt:'O alfabeto é parecido!',textDe:'Das portugiesische Alphabet ist fast gleich wie das deutsche. Besondere Buchstaben: ã, ç, é, ê, ô, õ...',textPt:'O alfabeto português é quase igual ao alemão. Letras especiais: ã, ç, é, ê, ô, õ...',exDe:'"ão" klingt wie "ow" — pão = Brot, não = Nein',exPt:'"ão" soa como "ow" — pão, não, irmão'},
+  {icon:'🗣️',titleDe:'Übe jeden Tag 5 Wörter!',titlePt:'Pratica 5 palavras por dia!',textDe:'Lerne jeden Tag nur 5 neue Wörter. Schreibe sie auf kleine Zettel und hänge sie an die Wand — beim Frühstück, im Bad...',textPt:'Aprende apenas 5 palavras novas por dia. Escreve-as em papelinhos e cola-os na parede!',exDe:'Heute: Olá, Obrigado, Por favor, Sim, Não',exPt:'Hoje: Olá, Obrigado, Por favor, Sim, Não'},
+  {icon:'🎵',titleDe:'Musik & Cartoons helfen!',titlePt:'Música & Desenhos animados ajudam!',textDe:'Höre portugiesische Lieder und schaue Zeichentrickfilme auf Portugiesisch! Die Melodie hilft enorm bei der Aussprache.',textPt:'Ouve músicas portuguesas e vê desenhos animados em português! A melodia ajuda muito na pronúncia.',exDe:'Tipp: "músicas infantis portuguesas" auf YouTube suchen! 🎶',exPt:'Dica: Procura "músicas infantis portuguesas" no YouTube! 🎶'},
+  {icon:'🏪',titleDe:'Portugiesisch im Alltag!',titlePt:'Português no dia a dia!',textDe:'Portugal ist jetzt dein Zuhause! Versuche auf Portugiesisch einzukaufen, zu bestellen oder Freunde zu grüßen. Fehler machen ist ok!',textPt:'Portugal é agora a tua casa! Tenta fazer compras ou cumprimentar amigos em português. Errar é normal!',exDe:'"Uma bola de gelado, por favor!" = "Eine Kugel Eis, bitte!"',exPt:'"Uma bola de gelado, por favor!" 🍦'},
+  {icon:'📝',titleDe:'m vor p und b!',titlePt:'m antes de p e b!',textDe:'Auf Portugiesisch schreibt man vor "p" und "b" immer ein "m" statt "n": simples (einfach), também (auch), campo (Feld).',textPt:'Em português, antes de "p" e "b" escreve-se "m" em vez de "n": simples, também, campo.',exDe:'"também" = auch / "simples" = einfach',exPt:'"também" = também / "simples" = simples'},
+  {icon:'🧠',titleDe:'Grammatik-Tipp: Artikel!',titlePt:'Dica de gramática: Artigos!',textDe:'Auf Portugiesisch haben Wörter ein Geschlecht. "O" = Der/Das (männlich), "A" = Die (weiblich). Zum Beispiel: O cão (der Hund), A escola (die Schule).',textPt:'Em português, as palavras têm género. "O" = masculino, "A" = feminino. Ex: O cão, A escola.',exDe:'O cão = der Hund | A escola = die Schule',exPt:'O cão (masc.) | A escola (fem.)'},
+  {icon:'🔊',titleDe:'Aussprache: "lh" und "nh"!',titlePt:'Pronúncia: "lh" e "nh"!',textDe:'"lh" klingt wie "lj" auf Deutsch, z.B. "coelho" (Kaninchen). "nh" klingt wie "nj", z.B. "amanhã" (morgen).',textPt:'"lh" soa como "lj", ex: "coelho". "nh" soa como "nj", ex: "amanhã".',exDe:'coelho = ko-AY-lyo | amanhã = a-ma-NYAH',exPt:'coelho 🐰 | amanhã 🌅'},
+];
+
+const calendarData = {
+  months: [
+    {pt:'Janeiro',de:'Januar'},{pt:'Fevereiro',de:'Februar'},{pt:'Março',de:'März'},{pt:'Abril',de:'April'},
+    {pt:'Maio',de:'Mai'},{pt:'Junho',de:'Juni'},{pt:'Julho',de:'Juli'},{pt:'Agosto',de:'August'},
+    {pt:'Setembro',de:'September'},{pt:'Outubro',de:'Oktober'},{pt:'Novembro',de:'November'},{pt:'Dezembro',de:'Dezember'}
+  ],
+  days: [
+    {pt:'Segunda',de:'Mo',full:'Segunda-feira'},{pt:'Terça',de:'Di',full:'Terça-feira'},{pt:'Quarta',de:'Mi',full:'Quarta-feira'},
+    {pt:'Quinta',de:'Do',full:'Quinta-feira'},{pt:'Sexta',de:'Fr',full:'Sexta-feira'},{pt:'Sábado',de:'Sa',full:'Sábado'},{pt:'Domingo',de:'So',full:'Domingo'}
+  ],
+  holidays: [
+    {date:'1 Janeiro',pt:'Ano Novo',de:'Neujahr',emoji:'🎆'},
+    {date:'25 Abril',pt:'Dia da Liberdade',de:'Tag der Freiheit',emoji:'🕊️'},
+    {date:'1 Maio',pt:'Dia do Trabalhador',de:'Tag der Arbeit',emoji:'🔨'},
+    {date:'10 Junho',pt:'Dia de Portugal',de:'Portugal-Tag',emoji:'🇵🇹'},
+    {date:'15 Agosto',pt:'Assunção de Maria',de:'Mariä Himmelfahrt',emoji:'⛪'},
+    {date:'5 Outubro',pt:'Implantação da República',de:'Tag der Republik',emoji:'🏛️'},
+    {date:'1 Novembro',pt:'Dia de Todos os Santos',de:'Allerheiligen',emoji:'🕯️'},
+    {date:'8 Dezembro',pt:'Imaculada Conceição',de:'Mariä Empfängnis',emoji:'⭐'},
+    {date:'25 Dezembro',pt:'Natal',de:'Weihnachten',emoji:'🎄'},
+    {date:'26 Dezembro',pt:'Dia de Natal (2)',de:'2. Weihnachtstag',emoji:'🎁'},
+  ],
+  hours: [
+    {pt:'São ... horas',de:'Es ist ... Uhr'},{pt:'E um quarto',de:'Viertel nach'},{pt:'E meia',de:'Halb'},{pt:'Menos um quarto',de:'Viertel vor'},{pt:'Da manhã',de:'Morgens'},{pt:'Da tarde',de:'Nachmittags'},{pt:'Da noite',de:'Abends / Nachts'}
+  ]
+};
+
+const medals = [
+  {id:'first',icon:'🌟',nameDE:'Erste Schritte',namePT:'Primeiros Passos',descDE:'Erstes Mal gespielt!',descPT:'Jogou pela primeira vez!',condition:s=>s.score>=1},
+  {id:'streak3',icon:'🔥',nameDE:'3 Tage am Stück',namePT:'3 dias seguidos',descDE:'3 Tage in Folge!',descPT:'3 dias seguidos!',condition:s=>s.streak>=3},
+  {id:'words20',icon:'📚',nameDE:'Wort-Kenner',namePT:'Conhecedor de Palavras',descDE:'20 Punkte gesammelt!',descPT:'20 pontos!',condition:s=>s.score>=20},
+  {id:'quiz10',icon:'🏆',nameDE:'Quiz-Champion',namePT:'Campeão do Quiz',descDE:'10 Quiz-Fragen richtig!',descPT:'10 perguntas certas!',condition:s=>s.quizCorrect>=10},
+  {id:'allGames',icon:'🎮',nameDE:'Spieler',namePT:'Jogador',descDE:'Alle 5 Spiele gespielt!',descPT:'Todos os 5 jogos!',condition:s=>s.gamesPlayed>=5},
+  {id:'perfect',icon:'💎',nameDE:'Perfekt!',namePT:'Perfeito!',descDE:'50 Punkte gesammelt!',descPT:'50 pontos!',condition:s=>s.score>=50},
+];
+
+// ===================== STATE =====================
+let currentLang='de', currentCat='all', score=0, correctCount=0;
+let gameState={quizCorrect:0,gamesPlayed:0,streak:1,score:0};
+
+// ===================== DICT =====================
+const cats=[
+  {id:'all',labelDE:'Alle',labelPT:'Tudo',cls:'all'},
+  {id:'food',labelDE:'🍎 Essen',labelPT:'🍎 Comida',cls:'food'},
+  {id:'colors',labelDE:'🎨 Farben',labelPT:'🎨 Cores',cls:'colors'},
+  {id:'animals',labelDE:'🐶 Tiere',labelPT:'🐶 Animais',cls:'animals'},
+  {id:'school',labelDE:'🏫 Schule',labelPT:'🏫 Escola',cls:'school'},
+  {id:'numbers',labelDE:'🔢 Zahlen',labelPT:'🔢 Números',cls:'numbers'},
+  {id:'family',labelDE:'👨‍👩‍👧 Familie',labelPT:'👨‍👩‍👧 Família',cls:'family'},
+  {id:'friends',labelDE:'🤝 Freunde',labelPT:'🤝 Amigos',cls:'friends'},
+  {id:'time',labelDE:'🕐 Zeit',labelPT:'🕐 Tempo',cls:'time'},
+  {id:'places',labelDE:'📍 Orte',labelPT:'📍 Lugares',cls:'places'},
+];
+function renderCatPills(){
+  document.getElementById('catPills').innerHTML=cats.map(c=>`<button class="pill ${c.cls}${c.id===currentCat?' active':''}" onclick="filterCat('${c.id}',this)">${currentLang==='de'?c.labelDE:c.labelPT}</button>`).join('');
+}
+function renderDict(filter='',cat='all'){
+  const fl=filter.toLowerCase();
+  const filtered=words.filter(w=>{
+    const matchCat=cat==='all'||w.cat===cat;
+    const matchF=!fl||w.pt.toLowerCase().includes(fl)||w.de.toLowerCase().includes(fl);
+    return matchCat&&matchF;
+  });
+  document.getElementById('dictGrid').innerHTML=filtered.map(w=>`
+    <div class="word-card ${w.cat}" onclick="speakWord('${w.pt.replace(/'/g,"\\'")}')">
+      <button class="speak-btn" onclick="event.stopPropagation();speakWord('${w.pt.replace(/'/g,"\\'")}')">🔊</button>
+      <span class="emoji">${w.emoji}</span>
+      <div class="pt-word">${w.pt}</div>
+      <div class="de-word">🇩🇪 ${w.de}</div>
+      <div class="phonetic">🗣 ${w.phonetic}</div>
+    </div>`).join('');
+  document.getElementById('dictEmpty').style.display=filtered.length===0?'block':'none';
+}
+function filterDict(){renderDict(document.getElementById('searchInput').value,currentCat);}
+function filterCat(cat,btn){
+  currentCat=cat;
+  document.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));
+  btn.classList.add('active');
+  filterDict();
+}
+
+// ===================== PHRASES =====================
+function renderPhrases(){
+  document.getElementById('phrasesContainer').innerHTML=phrases.map(p=>`
+    <div class="phrase-category">
+      <div class="phrase-cat-title">${currentLang==='de'?p.category.de:p.category.pt}</div>
+      ${p.items.map(item=>`
+        <div class="phrase-card">
+          <div>
+            <div class="phrase-pt">${item.pt}</div>
+            <div class="phrase-de">🇩🇪 ${item.de}</div>
+          </div>
+          <button class="phrase-speak" onclick="speakWord('${item.pt.replace(/'/g,"\\'")}')">🔊</button>
+        </div>`).join('')}
+    </div>`).join('');
+}
+
+// ===================== EXERCISES =====================
+function renderExercises(){
+  document.getElementById('exercisesContainer').innerHTML=exercises.map((ex,i)=>`
+    <div class="exercise-card" id="exCard${i}">
+      <div class="ex-number">#${i+1}</div>
+      <div class="pt-sentence">${ex.pt}</div>
+      <div class="hint-tag">💡 ${currentLang==='de'?'Thema':'Tema'}: ${ex.hint}</div>
+      <textarea class="answer-input" id="ans${i}" rows="2" placeholder="${currentLang==='de'?'Schreibe die deutsche Übersetzung...':'Escreve a tradução em alemão...'}"></textarea>
+      <div class="ex-btns">
+        <button class="check-btn" onclick="checkAnswer(${i})">✓ ${currentLang==='de'?'Prüfen':'Verificar'}</button>
+        <button class="reveal-btn" onclick="revealAnswer(${i})">👁 ${currentLang==='de'?'Lösung':'Resposta'}</button>
+        <button class="speak-ex-btn" onclick="speakWord('${ex.pt.replace(/'/g,"\\'")}')">🔊 ${currentLang==='de'?'Anhören':'Ouvir'}</button>
+      </div>
+      <div class="feedback-msg" id="fb${i}"></div>
+    </div>`).join('');
+}
+function checkAnswer(i){
+  const input=document.getElementById(`ans${i}`);
+  const fb=document.getElementById(`fb${i}`);
+  const val=input.value.trim().toLowerCase();
+  const correct=exercises[i].de.toLowerCase();
+  const keyWords=correct.split(' ').filter(w=>w.length>3);
+  const matches=keyWords.filter(kw=>val.includes(kw)).length;
+  const good=matches>=Math.ceil(keyWords.length*0.5);
+  input.classList.remove('correct','wrong');
+  fb.classList.remove('show','ok','nope');
+  if(good){
+    input.classList.add('correct');
+    fb.textContent=currentLang==='de'?'✅ Super! Das ist richtig! ⭐':'✅ Muito bem! Correto! ⭐';
+    fb.classList.add('show','ok');
+    if(!document.getElementById(`exCard${i}`).dataset.scored){
+      document.getElementById(`exCard${i}`).dataset.scored='1';
+      addScore(2); correctCount++;
+    }
+  } else {
+    input.classList.add('wrong');
+    fb.textContent=currentLang==='de'?'❌ Nicht ganz... Versuch es nochmal!':'❌ Quase... Tenta outra vez!';
+    fb.classList.add('show','nope');
+  }
+}
+function revealAnswer(i){
+  const input=document.getElementById(`ans${i}`);
+  const fb=document.getElementById(`fb${i}`);
+  input.value=exercises[i].de;
+  input.classList.add('correct');
+  fb.textContent=currentLang==='de'?'💡 Das ist die Antwort!':'💡 Esta é a resposta!';
+  fb.classList.add('show','ok');
+}
+
+// ===================== CALENDAR =====================
+function renderCalendar(){
+  const c=calendarData;
+  let html=`
+    <div class="calendar-section">
+      <div style="font-family:'Caveat',cursive;font-size:1.4rem;font-weight:700;color:var(--board-dark);margin-bottom:12px;">📅 ${currentLang==='de'?'Wochentage':'Dias da semana'}</div>
+      <div class="days-grid">${c.days.map(d=>`<div class="day-card"><div class="day-short">${d.de}</div><div class="day-pt">${d.pt}</div></div>`).join('')}</div>
+    </div>
+    <div class="calendar-section">
+      <div style="font-family:'Caveat',cursive;font-size:1.4rem;font-weight:700;color:var(--board-dark);margin-bottom:12px;">📆 ${currentLang==='de'?'Monate':'Meses'}</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-bottom:20px;">
+        ${c.months.map((m,i)=>`<div class="day-card"><div class="day-short">${i+1}.</div><div class="day-pt">${m.pt}</div><div class="day-de">${m.de}</div></div>`).join('')}
+      </div>
+    </div>
+    <div class="calendar-section">
+      <div style="font-family:'Caveat',cursive;font-size:1.4rem;font-weight:700;color:var(--board-dark);margin-bottom:12px;">🎉 ${currentLang==='de'?'Feiertage in Portugal':'Feriados em Portugal'}</div>
+      <div class="cal-grid">${c.holidays.map(h=>`<div class="cal-card"><div class="cal-date">${h.emoji} ${h.date}</div><div class="cal-name-pt">${h.pt}</div><div class="cal-name-de">${h.de}</div></div>`).join('')}</div>
+    </div>
+    <div class="calendar-section" style="margin-top:20px;">
+      <div style="font-family:'Caveat',cursive;font-size:1.4rem;font-weight:700;color:var(--board-dark);margin-bottom:12px;">🕐 ${currentLang==='de'?'Uhrzeit sagen':'Dizer as horas'}</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;">
+        ${c.hours.map(h=>`<div class="phrase-card"><div><div class="phrase-pt">${h.pt}</div><div class="phrase-de">🇩🇪 ${h.de}</div></div><button class="phrase-speak" onclick="speakWord('${h.pt}')">🔊</button></div>`).join('')}
+      </div>
+    </div>`;
+  document.getElementById('calendarContainer').innerHTML=html;
+}
+
+// ===================== TIPS =====================
+function renderTips(){
+  document.getElementById('tipsContainer').innerHTML=tips.map(t=>`
+    <div class="tip-card">
+      <div class="tip-icon">${t.icon}</div>
+      <div class="tip-body">
+        <div class="tip-title">${currentLang==='de'?t.titleDe:t.titlePt}</div>
+        <div class="tip-text">${currentLang==='de'?t.textDe:t.textPt}</div>
+        <div class="tip-example">${currentLang==='de'?t.exDe:t.exPt}</div>
+      </div>
+    </div>`).join('');
+}
+
+// ===================== PROGRESS =====================
+function renderProgress(){
+  const s=document.getElementById('starsRow');
+  const earned=Math.min(10,Math.floor(score/5));
+  s.innerHTML=Array.from({length:10},(_,i)=>`<span class="big-star${i<earned?' earned':''}">⭐</span>`).join('');
+  const pct=Math.min(100,Math.round((score/50)*100));
+  document.getElementById('progressBar').style.width=pct+'%';
+  document.getElementById('progressLabel').textContent=currentLang==='de'?`${score} Punkte gesammelt (${pct}% zum Ziel)`:` ${score} pontos (${pct}% para o objetivo)`;
+  document.getElementById('streakNum').textContent='🔥 '+gameState.streak;
+  gameState.score=score;
+  document.getElementById('medalsGrid').innerHTML=medals.map(m=>`
+    <div class="medal${m.condition(gameState)?' earned-medal':''}">
+      <div class="medal-icon">${m.icon}</div>
+      <div class="medal-name">${currentLang==='de'?m.nameDE:m.namePT}</div>
+      <div class="medal-desc">${currentLang==='de'?m.descDE:m.descPT}</div>
+    </div>`).join('');
+}
+
+// ===================== GAMES =====================
+function backToGames(){
+  document.querySelectorAll('.game-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('gamesMenu').style.display='';
+}
+
+// --- MEMORY ---
+let memFlipped=[],memMatched=0,memMoves=0,memCards=[];
+function startGame(name){
+  document.getElementById('gamesMenu').style.display='none';
+  document.querySelectorAll('.game-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('game-'+name).classList.add('active');
+  document.getElementById('memResult') && (document.getElementById('memResult').style.display='none');
+  gameState.gamesPlayed++;
+  if(name==='memory') initMemory();
+  if(name==='quiz') initQuiz();
+  if(name==='hangman') initHangman();
+  if(name==='listen') initListen();
+  if(name==='match') initMatch();
+}
+function initMemory(){
+  const pool=words.filter(w=>w.emoji&&w.emoji!=='').slice(0,8);
+  const pairs=[...pool.map(w=>({id:w.pt,text:w.pt,type:'word'})),...pool.map(w=>({id:w.pt,text:w.emoji,type:'emoji'}))];
+  for(let i=pairs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pairs[i],pairs[j]]=[pairs[j],pairs[i]];}
+  memCards=pairs; memFlipped=[]; memMatched=0; memMoves=0;
+  document.getElementById('memStatus').textContent=currentLang==='de'?'Finde alle Paare! 🃏':'Encontra todos os pares! 🃏';
+  document.getElementById('memResult').style.display='none';
+  document.getElementById('memoryGrid').innerHTML=pairs.map((c,i)=>`<div class="mem-card" id="mc${i}" onclick="flipMemCard(${i},'${c.id.replace(/'/g,"\\'")}')" data-id="${c.id.replace(/"/g,'&quot;')}" data-type="${c.type}">${currentLang==='de'?'?':'?'}</div>`).join('');
+}
+let memLocked=false;
+function flipMemCard(idx,id){
+  if(memLocked) return;
+  const card=document.getElementById('mc'+idx);
+  if(card.classList.contains('flipped')||card.classList.contains('matched')) return;
+  const data=memCards[idx];
+  card.textContent=data.text;
+  card.classList.add('flipped');
+  memFlipped.push({idx,id,card,type:data.type});
+  if(memFlipped.length===2){
+    memMoves++;
+    memLocked=true;
+    setTimeout(()=>{
+      const [a,b]=memFlipped;
+      if(a.id===b.id&&a.type!==b.type){
+        a.card.classList.remove('flipped'); a.card.classList.add('matched');
+        b.card.classList.remove('flipped'); b.card.classList.add('matched');
+        memMatched++;
+        if(memMatched===8){
+          addScore(10);
+          document.getElementById('memResult').style.display='block';
+          document.getElementById('memResultScore').textContent=currentLang==='de'?`${memMoves} Züge! ⭐`:`${memMoves} jogadas! ⭐`;
+          launchConfetti();
+        }
+      } else {
+        a.card.classList.add('wrong-flip'); b.card.classList.add('wrong-flip');
+        setTimeout(()=>{
+          a.card.classList.remove('flipped','wrong-flip'); a.card.textContent='?';
+          b.card.classList.remove('flipped','wrong-flip'); b.card.textContent='?';
+        },600);
+      }
+      memFlipped=[]; memLocked=false;
+      document.getElementById('memStatus').textContent=(currentLang==='de'?'Züge: ':'Jogadas: ')+memMoves;
+    },800);
+  }
+}
+
+// --- QUIZ ---
+let quizWords=[],quizIdx=0,quizCorrectThisRound=0;
+function initQuiz(){
+  const pool=[...words].sort(()=>Math.random()-0.5).slice(0,10);
+  quizWords=pool; quizIdx=0; quizCorrectThisRound=0;
+  document.getElementById('quizResult').style.display='none';
+  document.getElementById('quizContent').style.display='block';
+  renderQuizQuestion();
+}
+function renderQuizQuestion(){
+  if(quizIdx>=quizWords.length){endQuiz();return;}
+  const w=quizWords[quizIdx];
+  const prog=document.getElementById('quizProgress');
+  prog.innerHTML=quizWords.map((_,i)=>`<div class="quiz-dot${i<quizIdx?' done':i===quizIdx?' current':''}"></div>`).join('');
+  document.getElementById('quizScoreDisplay').textContent=`⭐ ${quizCorrectThisRound} / ${quizWords.length}`;
+  document.getElementById('quizEmoji').textContent=w.emoji;
+  document.getElementById('quizWord').textContent=w.pt;
+  document.getElementById('quizQuestion').textContent=currentLang==='de'?'Was bedeutet dieses Wort auf Deutsch?':'O que significa esta palavra em alemão?';
+  speakWord(w.pt);
+  const wrong=[...words].filter(x=>x.de!==w.de).sort(()=>Math.random()-0.5).slice(0,3);
+  const opts=[...wrong.map(x=>x.de),w.de].sort(()=>Math.random()-0.5);
+  document.getElementById('quizOptions').innerHTML=opts.map(o=>`<button class="quiz-opt" onclick="selectQuizOpt(this,'${o.replace(/'/g,"\\'")}','${w.de.replace(/'/g,"\\'")}')">${o}</button>`).join('');
+}
+function selectQuizOpt(btn,chosen,correct){
+  document.querySelectorAll('.quiz-opt').forEach(b=>b.onclick=null);
+  if(chosen===correct){
+    btn.classList.add('correct-opt');
+    quizCorrectThisRound++;
+    gameState.quizCorrect++;
+    addScore(3);
+  } else {
+    btn.classList.add('wrong-opt');
+    document.querySelectorAll('.quiz-opt').forEach(b=>{if(b.textContent===correct)b.classList.add('correct-opt');});
+  }
+  setTimeout(()=>{quizIdx++;renderQuizQuestion();},900);
+}
+function endQuiz(){
+  document.getElementById('quizContent').style.display='none';
+  document.getElementById('quizResult').style.display='block';
+  const pct=Math.round((quizCorrectThisRound/quizWords.length)*100);
+  const emoji=pct>=80?'🎉':pct>=50?'👍':'😊';
+  document.getElementById('quizResultEmoji').textContent=emoji;
+  document.getElementById('quizResultTitle').textContent=pct>=80?(currentLang==='de'?'Ausgezeichnet!':'Excelente!'):(currentLang==='de'?'Gut gemacht!':'Bem feito!');
+  document.getElementById('quizResultScore').textContent=`${quizCorrectThisRound} / ${quizWords.length} (${pct}%)`;
+  if(pct===100) launchConfetti();
+}
+
+// --- HANGMAN ---
+const hangFaces=['😊','🙂','😐','😟','😰','😱','💀'];
+let hangWord='',hangGuessed=[],hangWrong=0;
+function initHangman(){
+  const pool=words.filter(w=>!w.pt.includes(' ')&&w.pt.length>=3&&w.pt.length<=10);
+  const w=pool[Math.floor(Math.random()*pool.length)];
+  hangWord=w.pt.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  hangGuessed=[]; hangWrong=0;
+  document.getElementById('hangResult').style.display='none';
+  document.getElementById('hangWord').style.display='flex';
+  document.getElementById('hangKeyboard').style.display='flex';
+  document.getElementById('hangFigure').textContent=hangFaces[0];
+  document.getElementById('hangHint').textContent=(currentLang==='de'?'Hinweis: ':'Dica: ')+(currentLang==='de'?w.de+' '+w.emoji:w.de+' '+w.emoji);
+  updateHangDisplay();
+  renderKeyboard();
+}
+function updateHangDisplay(){
+  const letters=hangWord.split('').map(l=>l===' '?'  ':(hangGuessed.includes(l)?l:'_'));
+  document.getElementById('hangWord').innerHTML=letters.map(l=>`<div class="letter-box">${l.toUpperCase()}</div>`).join('');
+  document.getElementById('hangLives').textContent=(currentLang==='de'?'❤️ Leben: ':'❤️ Vidas: ')+(6-hangWrong);
+  document.getElementById('hangFigure').textContent=hangFaces[Math.min(hangWrong,6)];
+}
+function renderKeyboard(){
+  const alpha='abcdefghijklmnopqrstuvwxyz';
+  document.getElementById('hangKeyboard').innerHTML=alpha.split('').map(l=>`<button class="key-btn" id="hk-${l}" onclick="guessLetter('${l}')">${l.toUpperCase()}</button>`).join('');
+}
+function guessLetter(l){
+  if(hangGuessed.includes(l)) return;
+  hangGuessed.push(l);
+  const btn=document.getElementById('hk-'+l);
+  if(hangWord.includes(l)){
+    btn.classList.add('used-correct');
+    updateHangDisplay();
+    if(!hangWord.split('').some(c=>c!==' '&&!hangGuessed.includes(c))){
+      addScore(8);
+      document.getElementById('hangResult').style.display='block';
+      document.getElementById('hangWord').style.display='none';
+      document.getElementById('hangKeyboard').style.display='none';
+      document.getElementById('hangResultEmoji').textContent='🎉';
+      document.getElementById('hangResultTitle').textContent=currentLang==='de'?'Gewonnen!':'Ganhaste!';
+      document.getElementById('hangResultScore').textContent=hangWord.toUpperCase();
+      launchConfetti();
+    }
+  } else {
+    btn.classList.add('used-wrong');
+    hangWrong++;
+    updateHangDisplay();
+    if(hangWrong>=6){
+      document.getElementById('hangResult').style.display='block';
+      document.getElementById('hangWord').style.display='none';
+      document.getElementById('hangKeyboard').style.display='none';
+      document.getElementById('hangResultEmoji').textContent='😢';
+      document.getElementById('hangResultTitle').textContent=currentLang==='de'?'Verloren!':'Perdeste!';
+      document.getElementById('hangResultScore').textContent=(currentLang==='de'?'Das Wort war: ':'A palavra era: ')+hangWord.toUpperCase();
+    }
+  }
+}
+
+// --- LISTEN & WRITE ---
+let listenWords=[],listenIdx=0,listenCorrect=0,listenAnswered=false;
+function initListen(){
+  listenWords=[...words].sort(()=>Math.random()-0.5).slice(0,10);
+  listenIdx=0; listenCorrect=0;
+  document.getElementById('listenResult').style.display='none';
+  document.getElementById('listenContent').style.display='block';
+  document.getElementById('listenInput').value='';
+  document.getElementById('listenFb').className='feedback-msg';
+  document.getElementById('listenReveal').style.display='none';
+  renderListenRound();
+}
+function renderListenRound(){
+  if(listenIdx>=listenWords.length){endListen();return;}
+  listenAnswered=false;
+  const w=listenWords[listenIdx];
+  document.getElementById('listenEmoji').textContent=w.emoji;
+  document.getElementById('listenReveal').textContent=w.pt;
+  document.getElementById('listenReveal').style.display='none';
+  document.getElementById('listenInput').value='';
+  document.getElementById('listenFb').className='feedback-msg';
+  document.getElementById('listenScoreDisplay').textContent=`⭐ ${listenCorrect} / ${listenWords.length}`;
+  document.getElementById('listenProgress').innerHTML=listenWords.map((_,i)=>`<div class="quiz-dot${i<listenIdx?' done':i===listenIdx?' current':''}"></div>`).join('');
+  document.getElementById('listenInstruct').textContent=currentLang==='de'?'Drücke 🔊 und schreibe was du hörst!':'Carrega em 🔊 e escreve o que ouves!';
+}
+function listenPlay(){speakWord(listenWords[listenIdx].pt);}
+function listenCheck(){
+  if(listenAnswered) return;
+  const val=document.getElementById('listenInput').value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const correct=listenWords[listenIdx].pt.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const fb=document.getElementById('listenFb');
+  document.getElementById('listenReveal').style.display='block';
+  listenAnswered=true;
+  if(val===correct||correct.includes(val)&&val.length>2){
+    fb.textContent='✅ '+(currentLang==='de'?'Richtig! Super!':'Correto! Muito bem!');
+    fb.className='feedback-msg show ok';
+    listenCorrect++; addScore(3);
+  } else {
+    fb.textContent='❌ '+(currentLang==='de'?`Leider falsch. Richtig: ${listenWords[listenIdx].pt}`:`Errado. Correto: ${listenWords[listenIdx].pt}`);
+    fb.className='feedback-msg show nope';
+  }
+  setTimeout(()=>{listenIdx++;renderListenRound();},1500);
+}
+document.addEventListener('keydown',e=>{
+  if(document.getElementById('game-listen').classList.contains('active')&&e.key==='Enter'&&document.activeElement===document.getElementById('listenInput')) listenCheck();
+});
+function endListen(){
+  document.getElementById('listenContent').style.display='none';
+  document.getElementById('listenResult').style.display='block';
+  const pct=Math.round((listenCorrect/listenWords.length)*100);
+  document.getElementById('listenResultEmoji').textContent=pct>=80?'🎉':'👍';
+  document.getElementById('listenResultTitle').textContent=pct>=80?(currentLang==='de'?'Ausgezeichnet!':'Excelente!'):(currentLang==='de'?'Gut gemacht!':'Bem feito!');
+  document.getElementById('listenResultScore').textContent=`${listenCorrect} / ${listenWords.length} (${pct}%)`;
+  if(pct===100) launchConfetti();
+}
+
+// --- MATCH ---
+let matchSelected=null,matchPairs=[],matchDone=0;
+function initMatch(){
+  const pool=[...words].sort(()=>Math.random()-0.5).slice(0,6);
+  matchPairs=pool; matchSelected=null; matchDone=0;
+  document.getElementById('matchResult').style.display='none';
+  const ptShuffled=[...pool].sort(()=>Math.random()-0.5);
+  const deShuffled=[...pool].sort(()=>Math.random()-0.5);
+  document.getElementById('matchStatus').textContent=currentLang==='de'?'Verbinde jedes Wort mit seiner Übersetzung!':'Liga cada palavra com a sua tradução!';
+  document.getElementById('matchLeft').innerHTML=ptShuffled.map(w=>`<div class="match-item" id="ml-${w.pt.replace(/\s/g,'_')}" onclick="selectMatch('left','${w.pt.replace(/'/g,"\\'")}')" data-key="${w.pt}">${w.pt}</div>`).join('');
+  document.getElementById('matchRight').innerHTML=deShuffled.map(w=>`<div class="match-item" id="mr-${w.pt.replace(/\s/g,'_')}" onclick="selectMatch('right','${w.pt.replace(/'/g,"\\'")}')" data-key="${w.pt}">${w.de}</div>`).join('');
+}
+function selectMatch(side,key){
+  const el=document.getElementById((side==='left'?'ml-':'mr-')+key.replace(/\s/g,'_'));
+  if(el.classList.contains('matched')) return;
+  if(!matchSelected){
+    document.querySelectorAll('.match-item').forEach(i=>i.classList.remove('selected'));
+    el.classList.add('selected');
+    matchSelected={side,key};
+  } else {
+    if(matchSelected.side===side){
+      document.querySelectorAll('.match-item').forEach(i=>i.classList.remove('selected'));
+      el.classList.add('selected');
+      matchSelected={side,key};
+      return;
+    }
+    const leftKey=side==='right'?matchSelected.key:key;
+    const rightKey=side==='right'?key:matchSelected.key;
+    if(leftKey===rightKey){
+      document.getElementById('ml-'+leftKey.replace(/\s/g,'_')).classList.add('matched');
+      document.getElementById('mr-'+rightKey.replace(/\s/g,'_')).classList.add('matched');
+      matchDone++;
+      addScore(2);
+      if(matchDone===matchPairs.length){
+        setTimeout(()=>{
+          document.getElementById('matchResult').style.display='block';
+          document.getElementById('matchResultScore').textContent=currentLang==='de'?'Alle Paare gefunden! 🎉':'Todos os pares encontrados! 🎉';
+          launchConfetti();
+        },400);
+      }
+    } else {
+      const lEl=document.getElementById('ml-'+leftKey.replace(/\s/g,'_'));
+      const rEl=document.getElementById('mr-'+rightKey.replace(/\s/g,'_'));
+      lEl&&lEl.classList.add('wrong-match');
+      rEl&&rEl.classList.add('wrong-match');
+      setTimeout(()=>{
+        lEl&&lEl.classList.remove('wrong-match','selected');
+        rEl&&rEl.classList.remove('wrong-match','selected');
+      },600);
+    }
+    matchSelected=null;
+    document.querySelectorAll('.match-item').forEach(i=>i.classList.remove('selected'));
+  }
+}
+
+// ===================== UTILS =====================
+function speakWord(text){
+  if(!('speechSynthesis' in window)) return;
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='pt-PT'; u.rate=0.82;
+  speechSynthesis.cancel();
+  speechSynthesis.speak(u);
+}
+function addScore(n){
+  score+=n; gameState.score=score;
+  document.getElementById('scoreNum').textContent=score;
+}
+function launchConfetti(){
+  const colors=['#f5d76e','#e87070','#7ec8e3','#27ae60','#f39c12','#e056fd'];
+  for(let i=0;i<60;i++){
+    const el=document.createElement('div');
+    el.className='confetti-piece';
+    el.style.left=Math.random()*100+'vw';
+    el.style.background=colors[Math.floor(Math.random()*colors.length)];
+    el.style.width=(8+Math.random()*8)+'px';
+    el.style.height=(12+Math.random()*10)+'px';
+    el.style.animationDuration=(1.5+Math.random()*2)+'s';
+    el.style.animationDelay=(Math.random()*0.5)+'s';
+    el.style.transform=`rotate(${Math.random()*360}deg)`;
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),3000);
+  }
+}
+
+// ===================== SECTIONS =====================
+function showSection(name){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.board-nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('section-'+name).classList.add('active');
+  document.getElementById('nav-'+{'dictionary':'dict','phrases':'phrases','exercises':'ex','games':'games','calendar':'cal','tips':'tips','progress':'prog'}[name]).classList.add('active');
+  if(name==='phrases') renderPhrases();
+  if(name==='exercises') renderExercises();
+  if(name==='tips') renderTips();
+  if(name==='calendar') renderCalendar();
+  if(name==='progress') renderProgress();
+}
+
+// ===================== LANGUAGE =====================
+const i18n={
+  de:{boardTitle:'Português lernen! 🇵🇹',boardSub:'Willkommen in Portugal — vamos aprender juntos!',dictH:'Wörterbuch',dictS:'Portugiesisch ↔ Deutsch',exH:'Übungen',exS:'Übersetze die Sätze!',phH:'Wichtige Phrasen',gH:'Spiele',calH:'Kalender & Zeit',tipsH:'Lerntipps',progH:'Mein Fortschritt'},
+  pt:{boardTitle:'Aprender Português! 🇵🇹',boardSub:'Bem-vindo a Portugal — vamos aprender juntos!',dictH:'Dicionário',dictS:'Português ↔ Alemão',exH:'Exercícios',exS:'Traduz as frases!',phH:'Frases Importantes',gH:'Jogos',calH:'Calendário & Tempo',tipsH:'Dicas',progH:'O Meu Progresso'}
+};
+function setLang(lang){
+  currentLang=lang;
+  document.getElementById('btn-de').classList.toggle('active',lang==='de');
+  document.getElementById('btn-pt').classList.toggle('active',lang==='pt');
+  const t=i18n[lang];
+  document.getElementById('board-title').textContent=t.boardTitle;
+  document.getElementById('board-subtitle').textContent=t.boardSub;
+  document.getElementById('dict-heading').textContent=t.dictH;
+  document.getElementById('dict-sub').textContent=t.dictS;
+  document.getElementById('ex-heading').textContent=t.exH;
+  document.getElementById('ex-sub').textContent=t.exS;
+  document.getElementById('phrases-heading').textContent=t.phH;
+  document.getElementById('games-heading').textContent=t.gH;
+  document.getElementById('cal-heading').textContent=t.calH;
+  document.getElementById('tips-heading').textContent=t.tipsH;
+  document.getElementById('prog-heading').textContent=t.progH;
+  document.querySelectorAll('[data-de]').forEach(el=>{el.textContent=el.dataset[lang];});
+  renderCatPills();
+  filterDict();
+  const active=document.querySelector('.section.active');
+  if(active){
+    const n=active.id.replace('section-','');
+    if(n==='phrases') renderPhrases();
+    if(n==='exercises') renderExercises();
+    if(n==='tips') renderTips();
+    if(n==='calendar') renderCalendar();
+    if(n==='progress') renderProgress();
+  }
+}
+
+// ===================== INIT =====================
+renderCatPills();
+renderDict();
+</script>
+</body>
+</html>
